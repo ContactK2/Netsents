@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --amber:          #4db8ff;
+  --amber-gold:     #90d4ff;
+  --amber-dim:      #4a7a9a;
+  --amber-darker:   #1e3d52;
+  --threat:         #ff4444;
+  --threat-glow:    rgba(255, 68, 68, 0.35);
+  --safe:           #00e676;
+  --bg:             #080c14;
+  --panel:          #0d1420;
+  --border:         #1a2840;
+  --border-bright:  #2a3d5a;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--amber);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── CRT scanline texture ─── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.055) 3px,
+    rgba(0, 0, 0, 0.055) 4px
+  );
+}
+
+/* ─── Vignette ─── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar          { width: 4px; height: 4px; }
+::-webkit-scrollbar-track    { background: var(--bg); }
+::-webkit-scrollbar-thumb    { background: var(--border-bright); }
+::-webkit-scrollbar-thumb:hover { background: var(--amber-dim); }
+
+/* ─── Glow utilities ─── */
+.text-glow        { text-shadow: 0 0 10px rgba(77, 184, 255, 0.45); }
+.text-glow-bright { text-shadow: 0 0 18px rgba(77, 184, 255, 0.8); }
+.text-glow-threat { text-shadow: 0 0 10px rgba(255, 68, 68, 0.55); }
+.text-glow-safe   { text-shadow: 0 0 8px rgba(0, 230, 118, 0.45); }
+
+/* ─── Panel base ─── */
+.panel-border {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+/* ─── Corner tick decorations ─── */
+.panel-corners::before,
+.panel-corners::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--amber-dim);
+  border-style: solid;
+  opacity: 0.7;
+}
+.panel-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.panel-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ─── Row hover states ─── */
+.threat-row  { background: rgba(255, 68, 68, 0.03); }
+.threat-row:hover  { background: rgba(255, 68, 68, 0.07); }
+.benign-row:hover  { background: rgba(77, 184, 255, 0.03); }
+
+/* ─── Markdown / agent report ─── */
+.report-content {
+  font-family: var(--font-mono), "Courier New", monospace;
+  font-size: 0.8rem;
+}
+.report-content h1,
+.report-content h2 {
+  color: var(--amber);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--border-bright);
+  padding-bottom: 0.2rem;
+  margin: 1.4rem 0 0.5rem;
+}
+.report-content h3 {
+  color: #3a8fbf;
+  font-size: 0.775rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 1rem 0 0.3rem;
+}
+.report-content p {
+  color: #5a8aaa;
+  line-height: 1.85;
+  margin-bottom: 0.7rem;
+}
+.report-content ul,
+.report-content ol {
+  color: #5a8aaa;
+  line-height: 1.75;
+  padding-left: 1.25rem;
+  margin-bottom: 0.7rem;
+}
+.report-content li { margin-bottom: 0.2rem; }
+.report-content li::marker { color: var(--amber-dim); }
+.report-content code {
+  background: rgba(245, 166, 35, 0.09);
+  color: var(--amber);
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--border-bright);
+  font-size: 0.875em;
+}
+.report-content pre {
+  background: #060400;
+  border: 1px solid var(--border-bright);
+  padding: 0.75rem;
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+}
+.report-content strong { color: var(--amber-gold); font-weight: 700; }
+.report-content hr     { border-color: var(--border-bright); margin: 1rem 0; }
+.report-content blockquote {
+  border-left: 2px solid var(--amber-dim);
+  padding-left: 0.75rem;
+  color: var(--amber-dim);
+  font-style: italic;
+}
+.report-content a { color: var(--amber-gold); text-decoration: underline; }
+.report-content table { width: 100%; border-collapse: collapse; margin-bottom: 0.75rem; }
+.report-content th { color: var(--amber); border-bottom: 1px solid var(--border-bright); padding: 0.25rem 0.5rem; text-align: left; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.75rem; }
+.report-content td { color: #5a8aaa; border-bottom: 1px solid var(--border); padding: 0.25rem 0.5rem; font-size: 0.775rem; }

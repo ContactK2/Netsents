@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(MSYS_NO_PATHCONV=1 docker compose:*)",
+      "Bash(curl:*)",
+      "Bash(docker compose:*)",
+      "Bash(curl.exe:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker:*)",
+      "Bash(node:*)"
+    ]
+  }
+}

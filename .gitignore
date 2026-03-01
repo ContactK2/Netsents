@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.joblib
+*.pkl
+data/cicids2017/
+data/MachineLearningCVE/
+data/models/*.joblib
+node_modules/
+.next/
+.DS_Store
+*.log
+postgres_data/
